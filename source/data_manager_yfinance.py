@@ -45,7 +45,8 @@ class YFinanceDataManager:
                 if last_candle is not None:
                     self.save_to_database(last_candle, db_file=db_file)
             else:
-                print(f"Market closed, skipping {ticker} data download.")
+                pass
+                #print(f"Market closed, skipping {ticker} data download.")
             await asyncio.sleep(60)
 
     async def run(self):

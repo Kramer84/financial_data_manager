@@ -24,7 +24,7 @@ class BinanceDataManager:
                 self.timestamp_to_date(res['k']['T']), res['k']['o'], res['k']['h'],
                 res['k']['l'], res['k']['c'], res['k']['V']
             )
-            print(f"Downloaded last candle for {symbol}: {last_candle}")
+            #print(f"Downloaded last candle for {symbol}: {last_candle}")
             return last_candle
 
     def save_to_database(self, last_candle, db_file):
@@ -39,7 +39,7 @@ class BinanceDataManager:
                         float(last_candle[3]), float(last_candle[4]), float(last_candle[5])))
         conn.commit()
         conn.close()
-        print(f"Data saved for timestamp {last_candle[0]}.")
+        #print(f"Data saved for timestamp {last_candle[0]}.")
 
     async def fetch_and_store(self, symbol):
         db_file = f'database/{symbol}_{self.interval}.db'
